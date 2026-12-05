@@ -83,6 +83,18 @@ h1{font-size:clamp(34px,5vw,52px);font-weight:normal;line-height:1.08;margin:17p
 .letter{background:#f2f1e8;border-radius:12px;padding:13px 5px;text-align:center}
 .letter b{display:block;font-size:28px;font-weight:normal;color:var(--forest)}
 .letter small{font:10px Arial,sans-serif;color:var(--muted)}
+.sound-family{padding:14px 0;border-top:1px solid var(--line)}
+.sound-family:first-of-type{border-top:0}
+.sound-family h4{font-size:16px;font-weight:normal;color:var(--forest);margin:0 0 10px}
+.sound-family p{font:12px/1.6 Arial,sans-serif;color:var(--muted);margin:8px 0 0}
+.sound-letters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sound-letters span{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f2f1e8;border-radius:11px;padding:10px 4px;font-size:25px;color:var(--forest)}
+.sound-letters small{font:10px Arial,sans-serif;color:var(--muted);margin-top:3px}
+.sound-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.sound-pair>div{background:#f2f1e8;border-radius:12px;padding:13px}
+.sound-pair b{display:block;color:var(--forest);font-size:18px;font-weight:normal;margin-bottom:5px}
+.sound-pair small{display:block;color:var(--muted);font:11px/1.5 Arial,sans-serif}
+.matra-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0}
 .chakra-list{display:grid;gap:10px}
 .chakra{display:grid;grid-template-columns:58px 1fr auto;gap:15px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:15px}
 .chakra-symbol{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:25px;background:var(--moss)}
@@ -106,9 +118,10 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
  .grid,.mantra-grid{grid-template-columns:1fr 1fr}
  .tile{padding:15px;min-height:135px}
  .alphabet{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .matra-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sound-letters{gap:5px}.sound-letters span{font-size:21px;padding:9px 2px}
  .chakra{grid-template-columns:48px 1fr}.chakra .bija{grid-column:2}
 }
-@media(max-width:420px){.grid,.mantra-grid{grid-template-columns:1fr}.daily{align-items:flex-start}.alphabet{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){.grid,.mantra-grid{grid-template-columns:1fr}.daily{align-items:flex-start}.alphabet{grid-template-columns:repeat(3,minmax(0,1fr))}.matra-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sound-pair{grid-template-columns:1fr}}
 
 .mantra-tools{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:16px 0}
 .favorite-btn{border:1px solid #c9d2c1;background:#f7f5ed;color:#536c52;border-radius:999px;padding:9px 14px;font:12px Arial,sans-serif}
@@ -208,10 +221,21 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 
 <section id="sanskrit" class="page hidden">
  <button class="back" onclick="go('home')">← Back to home</button><h1 class="page-title">Sanskrit school</h1>
- <p class="lead">Begin with the Devanagari script. Sanskrit sounds are organised in a thoughtful way according to where and how they are articulated. This is a first visual introduction, not a complete pronunciation course.</p>
- <div class="panel"><h3>Vowels · स्वर</h3><p>Tap or read each character. Pronunciation guides here are approximate; Sanskrit vowel length matters.</p><div class="alphabet" id="vowels"></div></div>
- <div class="panel"><h3>Consonants · व्यञ्जन</h3><p>Consonants are traditionally grouped by place of articulation.</p><div class="alphabet" id="consonants"></div></div>
- <div class="panel"><h3>A learning note</h3><p>Devanagari is an abugida: a consonant character normally carries an inherent vowel, which can be changed or removed using vowel signs and the virāma (्). Later lessons can explore writing strokes, aspirated/unaspirated contrasts, retroflex sounds and audio examples.</p></div>
+ <p class="lead">A gentle, structured introduction to Sanskrit and the Devanāgarī script. Begin by noticing how each sound is formed. The transliterations are learning guides; listening to a knowledgeable Sanskrit speaker remains important.</p>
+ <div class="panel"><span class="tag">LESSON 01 · THE SCRIPT</span><h3>Vowels · स्वर</h3><p>Read the vowel sounds from the chart. In Sanskrit, vowel length can change a word's meaning, so short and long vowels deserve careful attention.</p><div class="alphabet" id="vowels"></div><p class="notice">अ a · इ i · उ u are short vowels. आ ā · ई ī · ऊ ū are their long partners. ऋ ṛ and ॠ ṝ are syllabic r sounds; they are not simply the consonant र with a vowel.</p><p class="notice">ए e · ऐ ai · ओ o · औ au are traditionally treated as long vowels in Classical Sanskrit. अं and अः are included in the chart as useful signs, but are more precisely anusvāra and visarga, not ordinary vowels.</p></div>
+ <div class="panel"><span class="tag">LESSON 02 · CONSONANTS</span><h3>Consonants · व्यञ्जन</h3><p>The consonants are arranged by their place of articulation. Each row follows a consistent pattern: unvoiced, aspirated unvoiced, voiced, aspirated voiced, and nasal.</p><div class="alphabet" id="consonants"></div></div>
+ <div class="panel"><span class="tag">LESSON 03 · FIVE SOUND FAMILIES</span><h3>The five places of articulation</h3>
+  <div class="sound-family"><h4>Ka-varga · कण्ठ्य · Guttural / velar</h4><div class="sound-letters"><span>क <small>ka</small></span><span>ख <small>kha</small></span><span>ग <small>ga</small></span><span>घ <small>gha</small></span><span>ङ <small>ṅa</small></span></div><p>Formed towards the back of the mouth, near the soft palate.</p></div>
+  <div class="sound-family"><h4>Ca-varga · तालव्य · Palatal</h4><div class="sound-letters"><span>च <small>ca</small></span><span>छ <small>cha</small></span><span>ज <small>ja</small></span><span>झ <small>jha</small></span><span>ञ <small>ña</small></span></div><p>The tongue approaches the hard palate. The first sound is closer to the ch in “church” than to English s.</p></div>
+  <div class="sound-family"><h4>Ṭa-varga · मूर्धन्य · Retroflex</h4><div class="sound-letters"><span>ट <small>ṭa</small></span><span>ठ <small>ṭha</small></span><span>ड <small>ḍa</small></span><span>ढ <small>ḍha</small></span><span>ण <small>ṇa</small></span></div><p>The tongue tip curls or turns back towards the roof of the mouth. Keep these distinct from the dental त-series.</p></div>
+  <div class="sound-family"><h4>Ta-varga · दन्त्य · Dental</h4><div class="sound-letters"><span>त <small>ta</small></span><span>थ <small>tha</small></span><span>द <small>da</small></span><span>ध <small>dha</small></span><span>न <small>na</small></span></div><p>The tongue touches or approaches the upper teeth. These are not the same as English t and d, which are usually alveolar.</p></div>
+  <div class="sound-family"><h4>Pa-varga · ओष्ठ्य · Labial</h4><div class="sound-letters"><span>प <small>pa</small></span><span>फ <small>pha</small></span><span>ब <small>ba</small></span><span>भ <small>bha</small></span><span>म <small>ma</small></span></div><p>Formed with the lips.</p></div>
+ </div>
+ <div class="panel"><span class="tag">LESSON 04 · BREATH AND VOICE</span><h3>Aspiration: the extra breath</h3><p>Aspirated consonants are made with a noticeable release of breath. They are not simply louder versions of the unaspirated sounds.</p><div class="sound-pair"><div><b>क · ka</b><small>Unaspirated: a light release of breath.</small></div><div><b>ख · kha</b><small>Aspirated: a clear puff of breath follows the sound.</small></div></div><div class="sound-pair"><div><b>ग · ga</b><small>Voiced, unaspirated.</small></div><div><b>घ · gha</b><small>Voiced, aspirated.</small></div></div><p class="notice">Try holding a small strip of paper in front of your mouth. It should move more with ख kha than with क ka. Keep the sound gentle; this is a listening experiment, not a forceful breath exercise.</p></div>
+ <div class="panel"><span class="tag">LESSON 05 · A COMMON DISTINCTION</span><h3>Dental and retroflex sounds</h3><p>These pairs are especially important because English spelling often hides the difference:</p><div class="sound-pair"><div><b>त · ta</b><small>Dental: tongue at the upper teeth.</small></div><div><b>ट · ṭa</b><small>Retroflex: tongue tip curls back.</small></div></div><div class="sound-pair"><div><b>द · da</b><small>Dental, voiced.</small></div><div><b>ड · ḍa</b><small>Retroflex, voiced.</small></div></div><p>Practise slowly, alternating the pair. Aim for a clear difference in tongue position rather than a louder sound.</p></div>
+ <div class="panel"><span class="tag">LESSON 06 · HOW SYLLABLES ARE BUILT</span><h3>The inherent vowel and vowel signs · मात्रा</h3><p>A consonant letter normally includes the inherent vowel अ a. Vowel signs, called mātrās, replace that vowel. Using क ka as our example:</p><div class="alphabet matra-grid"><div class="letter"><b>क</b><small>ka · inherent a</small></div><div class="letter"><b>का</b><small>kā · ा</small></div><div class="letter"><b>कि</b><small>ki · ि</small></div><div class="letter"><b>की</b><small>kī · ी</small></div><div class="letter"><b>कु</b><small>ku · ु</small></div><div class="letter"><b>कू</b><small>kū · ू</small></div><div class="letter"><b>कृ</b><small>kṛ · ृ</small></div><div class="letter"><b>के</b><small>ke · े</small></div><div class="letter"><b>कै</b><small>kai · ै</small></div><div class="letter"><b>को</b><small>ko · ो</small></div><div class="letter"><b>कौ</b><small>kau · ौ</small></div><div class="letter"><b>क्</b><small>k · virāma ्</small></div></div><p class="notice">Notice that ि is written before क in कि, even though it is pronounced after the consonant. The virāma removes the inherent vowel: क् is just k.</p></div>
+ <div class="panel"><span class="tag">LESSON 07 · TWO IMPORTANT SIGNS</span><h3>Anusvāra and visarga</h3><div class="sound-pair"><div><b>ं · anusvāra</b><small>A nasal sound or nasalisation whose precise pronunciation can depend on context and tradition.</small></div><div><b>ः · visarga</b><small>A breath-like sound after a vowel, traditionally described as a voiceless aspiration.</small></div></div><p>For example, अं is a vowel with anusvāra, and अः is a vowel followed by visarga. Their pronunciation deserves its own listening lesson.</p></div>
+ <div class="panel"><span class="tag">A PRACTICE FOR TODAY</span><h3>Listen, notice, repeat</h3><p>Choose just one sound family. Say each character slowly, notice where your tongue or lips move, and pause between sounds. A few attentive minutes are more useful than rushing through the entire alphabet.</p><p class="notice">Audio examples and guided writing practice can be added in a later lesson. This version is a text-based introduction.</p></div>
 </section>
 
 <section id="chakras" class="page hidden">
