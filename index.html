@@ -95,6 +95,25 @@ h1{font-size:clamp(34px,5vw,52px);font-weight:normal;line-height:1.08;margin:17p
 .sound-pair b{display:block;color:var(--forest);font-size:18px;font-weight:normal;margin-bottom:5px}
 .sound-pair small{display:block;color:var(--muted);font:11px/1.5 Arial,sans-serif}
 .matra-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0}
+.practice-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.stat-card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:17px;display:flex;flex-direction:column;gap:5px}
+.stat-card small{font:9px Arial,sans-serif;letter-spacing:.8px;color:var(--muted)}
+.stat-card strong{font-size:29px;font-weight:normal;color:var(--forest)}
+.stat-card span{font:11px Arial,sans-serif;color:var(--muted)}
+.session-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:18px 0}
+.session-choice{border:1px solid var(--line);border-radius:13px;background:#f5f3eb;padding:13px 9px;text-align:left;color:var(--ink)}
+.session-choice.selected{border-color:var(--leaf);background:#e8ecdf;box-shadow:inset 0 0 0 1px var(--leaf)}
+.session-choice b{display:block;font-size:14px;font-weight:normal;color:var(--forest);margin-bottom:5px}
+.session-choice small{font:10px/1.4 Arial,sans-serif;color:var(--muted)}
+.timer-face{text-align:center;font-size:54px;letter-spacing:3px;color:var(--forest);padding:24px 0 4px;font-variant-numeric:tabular-nums}
+.timer-status{text-align:center;min-height:18px}
+.timer-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.btn-quiet{border:1px solid var(--line);background:transparent;color:var(--leaf);border-radius:999px;padding:11px 17px;font:12px Arial,sans-serif}
+.history-item{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+.history-item:last-child{border-bottom:0}
+.history-item b{display:block;font-weight:normal;color:var(--forest);margin-bottom:4px}
+.history-item small{font:10px/1.5 Arial,sans-serif;color:var(--muted)}
+.history-minutes{font:12px Arial,sans-serif;color:var(--leaf);white-space:nowrap}
 .chakra-list{display:grid;gap:10px}
 .chakra{display:grid;grid-template-columns:58px 1fr auto;gap:15px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:15px}
 .chakra-symbol{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:25px;background:var(--moss)}
@@ -107,6 +126,10 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 .footer{border-top:1px solid var(--line);margin-top:34px;padding-top:17px;color:#819084;font:10px/1.6 Arial,sans-serif}
 .hidden{display:none!important}
 @media(max-width:760px){
+ .session-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .practice-stats{gap:7px}.stat-card{padding:12px 9px}.stat-card strong{font-size:24px}
+ .timer-face{font-size:46px}
+
  .topbar{height:64px;padding:0 17px}.top-note{display:none}
  .layout{display:block;padding:20px 15px 50px}
  .sidebar{position:static;margin-bottom:18px;overflow:auto}
@@ -121,7 +144,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
  .matra-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sound-letters{gap:5px}.sound-letters span{font-size:21px;padding:9px 2px}
  .chakra{grid-template-columns:48px 1fr}.chakra .bija{grid-column:2}
 }
-@media(max-width:420px){.grid,.mantra-grid{grid-template-columns:1fr}.daily{align-items:flex-start}.alphabet{grid-template-columns:repeat(3,minmax(0,1fr))}.matra-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sound-pair{grid-template-columns:1fr}}
+@media(max-width:420px){.practice-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat-card small{font-size:8px}.stat-card strong{font-size:21px}.grid,.mantra-grid{grid-template-columns:1fr}.daily{align-items:flex-start}.alphabet{grid-template-columns:repeat(3,minmax(0,1fr))}.matra-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sound-pair{grid-template-columns:1fr}}
 
 .mantra-tools{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:16px 0}
 .favorite-btn{border:1px solid #c9d2c1;background:#f7f5ed;color:#536c52;border-radius:999px;padding:9px 14px;font:12px Arial,sans-serif}
@@ -154,6 +177,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
   <button data-page="favorites"><span class="ico">☆</span>Favourites</button>
   <button data-page="sanskrit"><span class="ico">अ</span>Sanskrit</button>
   <button data-page="chakras"><span class="ico">✺</span>Chakras</button>
+  <button data-page="daily"><span class="ico">☼</span>Daily practice</button>
   <button data-page="practice"><span class="ico">◖</span>Sound practice</button>
   <button data-page="wisdom"><span class="ico">❧</span>Sound wisdom</button>
   <button data-page="journal"><span class="ico">✎</span>My journal</button>
@@ -173,7 +197,8 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
   <button class="tile" onclick="go('mantras')"><div class="tile-icon">♫</div><h3>Mantra library</h3><p>Read, understand and practise foundational mantras.</p></button>
   <button class="tile" onclick="go('sanskrit')"><div class="tile-icon">अ</div><h3>Sanskrit school</h3><p>Meet the Devanagari script, sounds and letters.</p></button>
   <button class="tile" onclick="go('chakras')"><div class="tile-icon">✺</div><h3>Chakra journey</h3><p>Explore traditional chakra descriptions and bija mantras.</p></button>
-  <button class="tile" onclick="go('practice')"><div class="tile-icon">◖</div><h3>Sound practice</h3><p>Try humming, attentive listening and simple chanting.</p></button>
+  <button class="tile" onclick="go('daily')"><div class="tile-icon">☼</div><h3>Daily practice</h3><p>Choose a session, keep a rhythm and see your practice grow.</p></button>
+  <button class="tile" onclick="go('practice')"><div class="tile-icon">◖</div><h3>Sound practice</h3><p>Explore listening, humming and simple chanting.</p></button>
   <button class="tile" onclick="go('wisdom')"><div class="tile-icon">❧</div><h3>Sound wisdom</h3><p>Discover Nāda, listening and the philosophy of sound.</p></button>
   <button class="tile" onclick="go('journal')"><div class="tile-icon">✎</div><h3>Practice journal</h3><p>Keep reflections and intentions in one place.</p></button>
  </div>
@@ -210,6 +235,8 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
   <div class="counter"><button class="round" onclick="changeCount(-1)" aria-label="Decrease count">−</button><strong id="count">0 / 11</strong><button class="round" onclick="changeCount(1)" aria-label="Increase count">+</button></div>
   <div class="progress"><span id="countBar"></span></div>
   <button class="btn btn-light" onclick="resetCount()">Reset repetitions</button>
+  <button class="btn btn-gold" onclick="saveMantraRepetitions()">Save repetition session</button>
+  <p id="repetitionSaveStatus" class="notice" aria-live="polite">Record your repetitions in your practice history when you finish.</p>
  </div>
 </section>
 
@@ -244,6 +271,30 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
  <div class="chakra-list" id="chakraList"></div>
 </section>
 
+<section id="daily" class="page hidden">
+ <button class="back" onclick="go('home')">← Back to home</button><h1 class="page-title">Daily practice</h1>
+ <p class="lead">A small space to return to sound each day. Choose a practice, settle into it at your own pace, and record the moments you make time for.</p>
+ <div class="practice-stats">
+  <div class="stat-card"><small>TOTAL SESSIONS</small><strong id="practiceTotal">0</strong><span>completed</span></div>
+  <div class="stat-card"><small>TIME IN PRACTICE</small><strong id="practiceMinutes">0</strong><span>minutes</span></div>
+  <div class="stat-card"><small>CURRENT STREAK</small><strong id="practiceStreak">0</strong><span>days</span></div>
+ </div>
+ <div class="panel"><span class="tag">YOUR SESSION</span><h3 id="sessionTitle">Rest with sound</h3><p id="sessionDescription">Listen to the sounds around you without needing to name or change them.</p>
+  <div class="session-choices">
+   <button class="session-choice selected" data-session="listening" onclick="selectPractice('listening')"><b>◖ Listening</b><small>Quiet attention</small></button>
+   <button class="session-choice" data-session="humming" onclick="selectPractice('humming')"><b>〰 Humming</b><small>Gentle resonance</small></button>
+   <button class="session-choice" data-session="om" onclick="selectPractice('om')"><b>ॐ Om</b><small>A · U · M · silence</small></button>
+   <button class="session-choice" data-session="mantra" onclick="selectPractice('mantra')"><b>♫ Mantra</b><small>Repetition and focus</small></button>
+  </div>
+  <label class="notice" for="sessionDuration">SESSION LENGTH</label>
+  <select id="sessionDuration" class="target-select" onchange="changeSessionDuration(this.value)"><option value="3">3 minutes</option><option value="5" selected>5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option></select>
+  <div class="timer-face" id="sessionTimer" aria-live="polite">05:00</div>
+  <p class="notice timer-status" id="timerStatus">Choose a practice and begin when you feel ready.</p>
+  <div class="timer-actions"><button class="btn btn-light" id="timerStart" onclick="togglePracticeTimer()">Begin practice</button><button class="btn btn-quiet" onclick="resetPracticeTimer()">Reset</button><button class="btn btn-gold" onclick="completePracticeSession()">Save session</button></div>
+ </div>
+ <div class="panel"><span class="tag">YOUR PRACTICE HISTORY</span><h3>Small steps add up</h3><p class="notice">Your history is saved in this browser on this device. It is not shared or synchronised between devices.</p><div id="practiceHistory"><p class="notice">No sessions recorded yet. Your first practice can begin today.</p></div></div>
+</section>
+
 <section id="practice" class="page hidden">
  <button class="back" onclick="go('home')">← Back to home</button><h1 class="page-title">Sound practice</h1>
  <p class="lead">Simple invitations to listen and explore your own voice. Keep the breath comfortable; stop if you feel dizzy, strained or unwell.</p>
@@ -273,7 +324,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </div>
 </div>
 <script>
-const pages=['home','mantras','mantraDetail','favorites','sanskrit','chakras','practice','wisdom','journal'];
+const pages=['home','mantras','mantraDetail','favorites','sanskrit','chakras','daily','practice','wisdom','journal'];
 function go(id){pages.forEach(p=>document.getElementById(p).classList.toggle('hidden',p!==id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id || (id==='mantraDetail'&&b.dataset.page==='mantras')));window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 const mantras=[
@@ -294,6 +345,66 @@ let currentMantra=0,count=0,target=11;
 function openMantra(i){currentMantra=i;count=0;const m=mantras[i];document.getElementById('mCategory').textContent=m.category.toUpperCase();document.getElementById('mScript').textContent=m.script;document.getElementById('mTranslit').textContent=m.name+(m.aliases?' · '+m.aliases:'');document.getElementById('mMeaning').textContent=m.meaning;document.getElementById('mFullText').textContent=m.full;document.getElementById('mPronunciation').textContent=m.pronunciation;document.getElementById('mInterpretation').textContent=m.interpretation;document.getElementById('mSource').textContent=m.source;document.getElementById('mPractice').textContent=m.practice;document.getElementById('omContemplation').hidden=m.id!=='om';document.getElementById('mWords').innerHTML=m.words.map(w=>`<div class="word-item"><b lang="sa">${w[0]}</b><small><i>${w[1]}</i><br>${w[2]}</small></div>`).join('');target=Number(document.getElementById('targetSelect').value)||11;updateFavoriteButton();updateCount();go('mantraDetail');}
 function updateFavoriteButton(){const saved=getFavorites().includes(mantras[currentMantra].id);const b=document.getElementById('favoriteToggle');b.textContent=saved?'★ Saved to favourites':'☆ Save to favourites';b.classList.toggle('saved',saved);}
 function toggleFavorite(){const id=mantras[currentMantra].id;let fav=getFavorites();fav=fav.includes(id)?fav.filter(x=>x!==id):[...fav,id];localStorage.setItem('nadaFavorites',JSON.stringify(fav));updateFavoriteButton();renderMantras(document.getElementById('mantraSearch').value);renderFavorites();}
+const practiceOptions={
+ listening:{title:'Rest with sound',description:'Choose a comfortable position. Notice sounds near and far without needing to name or change them. When attention wanders, gently return to listening.'},
+ humming:{title:'Gentle humming',description:'Take an easy inhale and exhale with a soft, comfortable hum. Notice the gentle vibration. Do not force the breath or continue if it feels uncomfortable.'},
+ om:{title:'Oṃ · A · U · M',description:'If you wish, let the sound move gently from an open A, through U, toward a soft M. Allow the resonance to fade and rest in the silence that follows.'},
+ mantra:{title:'Mantra contemplation',description:'Choose a mantra from the library. Read its meaning, then repeat it gently or contemplate it silently, with respect for its tradition and pronunciation.'}
+};
+let selectedPractice='listening',sessionMinutes=5,remainingSeconds=300,timerHandle=null,timerStartedAt=0,elapsedBeforePause=0;
+function selectPractice(key){
+ if(!practiceOptions[key])return;stopPracticeTimer();selectedPractice=key;
+ document.querySelectorAll('.session-choice').forEach(b=>b.classList.toggle('selected',b.dataset.session===key));
+ document.getElementById('sessionTitle').textContent=practiceOptions[key].title;
+ document.getElementById('sessionDescription').textContent=practiceOptions[key].description;
+ resetPracticeTimer();
+}
+function changeSessionDuration(value){sessionMinutes=Number(value)||5;resetPracticeTimer();}
+function formatTimer(seconds){const m=Math.floor(seconds/60),sec=seconds%60;return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');}
+function updateTimerDisplay(){document.getElementById('sessionTimer').textContent=formatTimer(remainingSeconds);}
+function stopPracticeTimer(){if(timerHandle){clearInterval(timerHandle);timerHandle=null;}}
+function togglePracticeTimer(){
+ if(timerHandle){stopPracticeTimer();elapsedBeforePause=timerStartedAt?Math.max(0,sessionMinutes*60-remainingSeconds):elapsedBeforePause;document.getElementById('timerStart').textContent='Resume practice';document.getElementById('timerStatus').textContent='Paused. Return whenever you are ready.';return;}
+ if(remainingSeconds<=0)resetPracticeTimer();
+ if(!timerStartedAt)timerStartedAt=Date.now();
+ document.getElementById('timerStart').textContent='Pause';
+ document.getElementById('timerStatus').textContent='Stay with the practice. There is no need to rush.';
+ timerHandle=setInterval(()=>{if(remainingSeconds>0){remainingSeconds--;updateTimerDisplay();}if(remainingSeconds<=0){stopPracticeTimer();document.getElementById('timerStart').textContent='Time complete';document.getElementById('timerStatus').textContent='Your session time is complete. Rest for a moment, then save it if you wish.';}},1000);
+}
+function resetPracticeTimer(){stopPracticeTimer();remainingSeconds=sessionMinutes*60;timerStartedAt=0;elapsedBeforePause=0;updateTimerDisplay();document.getElementById('timerStart').textContent='Begin practice';document.getElementById('timerStatus').textContent='Choose a practice and begin when you feel ready.';}
+function localDateKey(date){const d=date||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function getPracticeLog(){try{const v=JSON.parse(localStorage.getItem('nadaPracticeLog')||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}}
+function savePracticeLog(log){localStorage.setItem('nadaPracticeLog',JSON.stringify(log.slice(0,250)));}
+function recordPractice(entry){const log=getPracticeLog();log.unshift({...entry,date:localDateKey(),timestamp:Date.now()});savePracticeLog(log);renderPracticeDashboard();}
+function completePracticeSession(){
+ stopPracticeTimer();
+ const elapsed=timerStartedAt?Math.max(1,Math.ceil((sessionMinutes*60-remainingSeconds)/60)):sessionMinutes;
+ recordPractice({type:'guided',practice:selectedPractice,title:practiceOptions[selectedPractice].title,minutes:elapsed});
+ document.getElementById('timerStatus').textContent='Session saved. Thank you for making space for practice.';
+ document.getElementById('timerStart').textContent='Begin another session';
+ timerStartedAt=0;elapsedBeforePause=0;remainingSeconds=sessionMinutes*60;updateTimerDisplay();
+}
+function saveMantraRepetitions(){
+ if(count<=0){document.getElementById('repetitionSaveStatus').textContent='Complete at least one repetition before saving.';return;}
+ const m=mantras[currentMantra];recordPractice({type:'mantra',practice:'mantra',title:m.name+' repetitions',minutes:0,repetitions:count});
+ document.getElementById('repetitionSaveStatus').textContent=count+' repetitions of '+m.name+' saved to your practice history.';
+}
+function getStreak(log){
+ const days=[...new Set(log.map(x=>x.date))].sort().reverse();if(!days.length)return 0;
+ const today=localDateKey(),yesterday=localDateKey(new Date(Date.now()-86400000));
+ if(days[0]!==today&&days[0]!==yesterday)return 0;
+ let streak=0,expected=new Date((days[0]===today?today:yesterday)+'T12:00:00');
+ for(const day of days){if(day!==localDateKey(expected))break;streak++;expected.setDate(expected.getDate()-1);}
+ return streak;
+}
+function renderPracticeDashboard(){
+ const log=getPracticeLog(),total=log.length,minutes=log.reduce((sum,x)=>sum+(Number(x.minutes)||0),0);
+ document.getElementById('practiceTotal').textContent=total;
+ document.getElementById('practiceMinutes').textContent=minutes;
+ document.getElementById('practiceStreak').textContent=getStreak(log);
+ const el=document.getElementById('practiceHistory');
+ el.innerHTML=log.length?log.slice(0,12).map(x=>'<div class="history-item"><div><b>'+escapeHTML(x.title||'Practice')+'</b><small>'+escapeHTML(x.date||'')+(x.repetitions?' · '+x.repetitions+' repetitions':'')+'</small></div><span class="history-minutes">'+(x.minutes?x.minutes+' min':'Mantra')+'</span></div>').join(''):'<p class="notice">No sessions recorded yet. Your first practice can begin today.</p>';
+}
 function setTarget(value){target=Number(value)||11;count=Math.min(count,target);updateCount();}
 function changeCount(n){count=Math.max(0,Math.min(target,count+n));updateCount();}
 function updateCount(){document.getElementById('count').textContent=count+' / '+target;document.getElementById('countBar').style.width=(count/target*100)+'%';}
@@ -319,7 +430,7 @@ function getEntries(){try{return JSON.parse(localStorage.getItem('nadaJournal')|
 function saveJournal(){const body=document.getElementById('journalText').value.trim();if(!body){document.getElementById('saveStatus').textContent='Write a reflection before saving.';return;}const entries=getEntries();entries.unshift({date:dateInput.value||new Date().toISOString().slice(0,10),body});localStorage.setItem('nadaJournal',JSON.stringify(entries.slice(0,50)));document.getElementById('journalText').value='';document.getElementById('saveStatus').textContent='Saved on this device.';renderEntries();}
 function renderEntries(){const el=document.getElementById('journalEntries');const entries=getEntries();el.innerHTML=entries.length?entries.map(e=>`<div class="panel"><span class="tag">${e.date}</span><p style="white-space:pre-wrap">${escapeHTML(e.body)}</p></div>`).join(''):'<p class="notice">No reflections saved yet.</p>';}
 function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-renderMantras();renderFavorites();fillAlphabet('vowels',vowels);fillAlphabet('consonants',consonants);renderEntries();
+renderMantras();renderFavorites();renderPracticeDashboard();updateTimerDisplay();fillAlphabet('vowels',vowels);fillAlphabet('consonants',consonants);renderEntries();
 </script>
 </body>
 </html>
